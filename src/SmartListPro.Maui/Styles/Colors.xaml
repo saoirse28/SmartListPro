@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Primary Colors - Material Design 3 -->
+    <Color x:Key="PrimaryColor">#2E7D32</Color>
+    <Color x:Key="PrimaryLightColor">#60AD5E</Color>
+    <Color x:Key="PrimaryDarkColor">#005005</Color>
+    <Color x:Key="PrimaryContainerColor">#A5D6A7</Color>
+
+    <!-- Secondary Colors -->
+    <Color x:Key="SecondaryColor">#FF8F00</Color>
+    <Color x:Key="SecondaryLightColor">#FFC046</Color>
+    <Color x:Key="SecondaryDarkColor">#C56000</Color>
+    <Color x:Key="SecondaryContainerColor">#FFE082</Color>
+
+    <!-- Surface & Background -->
+    <Color x:Key="SurfaceColor">#FAFAFA</Color>
+    <Color x:Key="SurfaceVariantColor">#F1F8E9</Color>
+    <Color x:Key="CardBackgroundColor">White</Color>
+    <Color x:Key="BackgroundColor">#F5F5F5</Color>
+
+    <!-- Text Colors -->
+    <Color x:Key="TextPrimaryColor">#212121</Color>
+    <Color x:Key="TextSecondaryColor">#757575</Color>
+    <Color x:Key="TextOnPrimaryColor">White</Color>
+
+    <!-- Status Colors -->
+    <Color x:Key="SuccessColor">#4CAF50</Color>
+    <Color x:Key="WarningColor">#FF9800</Color>
+    <Color x:Key="ErrorColor">#F44336</Color>
+    <Color x:Key="InfoColor">#2196F3</Color>
+
+    <!-- Expiry Colors -->
+    <Color x:Key="ExpiryNormalColor">#9E9E9E</Color>
+    <Color x:Key="ExpirySoonColor">#FF9800</Color>
+    <Color x:Key="ExpiryExpiredColor">#F44336</Color>
+
+    <!-- Budget Colors -->
+    <Color x:Key="BudgetNormalColor">#4CAF50</Color>
+    <Color x:Key="BudgetWarningColor">#FF9800</Color>
+    <Color x:Key="BudgetDangerColor">#F44336</Color>
+
+    <!-- Purchased Item -->
+    <Color x:Key="PurchasedOverlayColor">#F5F5F5</Color>
+
+</ResourceDictionary>

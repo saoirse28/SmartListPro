@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:SmartListPro.Application.ViewModels;assembly=SmartListPro.Application"
+    xmlns:converters="clr-namespace:SmartListPro.Maui.Converters"
+    x:Class="SmartListPro.Maui.Views.ShoppingListDetailPage"
+    BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ContentPage.Resources>
+        <converters:ExpiryDateColorConverter x:Key="ExpiryDateColorConverter" />
+        <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+        <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+        <converters:CategoryVisibleConverter x:Key="CategoryVisibleConverter" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="0">
+
+        <!-- Header with Budget -->
+        <Frame Grid.Row="0" BackgroundColor="{StaticResource PrimaryColor}" CornerRadius="0" Padding="20,40,20,16" HasShadow="True" BorderColor="Transparent">
+            <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, Auto">
+                <Label Grid.Row="0" Grid.Column="0" Text="{Binding Title}" FontSize="24" FontAttributes="Bold" TextColor="White" />
+                <Button Grid.Row="0" Grid.Column="1" Text="Share" Style="{StaticResource TextButton}" TextColor="White" Command="{Binding ShareCommand}" />
+                <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0" ColumnDefinitions="*,*,*">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="Spent" FontSize="12" TextColor="#A5D6A7" />
+                        <Label Text="{Binding FormattedTotal}" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="Items" FontSize="12" TextColor="#A5D6A7" />
+                        <Label Text="{Binding Items.Count}" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="End">
+                        <Label Text="Remaining" FontSize="12" TextColor="#A5D6A7" />
+                        <Label Text="{Binding FormattedRemaining}" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Grid>
+        </Frame>
+
+        <!-- Budget Progress Bar -->
+        <Frame Grid.Row="1" BackgroundColor="White" Padding="20,8" HasShadow="False" BorderColor="Transparent">
+            <Frame BackgroundColor="#E0E0E0" CornerRadius="8" HeightRequest="10" Padding="0" HasShadow="False" BorderColor="Transparent">
+                <Frame BackgroundColor="{StaticResource PrimaryColor}" CornerRadius="8" HeightRequest="10" Padding="0" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Start">
+                    <Frame.WidthRequest>
+                        <OnPlatform x:TypeArguments="x:Double">
+                            <On Platform="Android" Value="100" />
+                        </OnPlatform>
+                    </Frame.WidthRequest>
+                </Frame>
+            </Frame>
+        </Frame>
+
+        <!-- Items List -->
+        <Grid Grid.Row="2">
+            <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding LoadListCommand}">
+                <CollectionView ItemsSource="{Binding Items}" SelectionMode="None" EmptyView="No items yet. Tap + to add your first item!">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GroceryItemDto">
+                            <Frame Style="{StaticResource CardStyle}">
+                                <SwipeView>
+                                    <SwipeView.RightItems>
+                                        <SwipeItems>
+                                            <SwipeItem Text="Delete" BackgroundColor="#F44336"
+                                                       Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ShoppingListDetailViewModel}}, Path=DeleteItemCommand}"
+                                                       CommandParameter="{Binding .}" />
+                                        </SwipeItems>
+                                    </SwipeView.RightItems>
+                                    <VerticalStackLayout Spacing="4" Padding="4">
+                                        <GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ShoppingListDetailViewModel}}, Path=EditItemCommand}" CommandParameter="{Binding .}" />
+                                        </GestureRecognizers>
+                                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+                                            <CheckBox Grid.Column="0" IsChecked="{Binding IsPurchased}" VerticalOptions="Center" Color="{StaticResource PrimaryColor}" />
+                                            <Label Grid.Column="1" Text="{Binding Name}" FontSize="17" FontAttributes="Bold" VerticalOptions="Center">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding IsPurchased}" Value="True">
+                                                        <Setter Property="TextColor" Value="#9E9E9E" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                            <Label Grid.Column="2" Text="{Binding FormattedLineTotal}" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource PrimaryColor}" VerticalOptions="Center" />
+                                        </Grid>
+                                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="8">
+                                            <Frame Grid.Column="0" BackgroundColor="{StaticResource SecondaryColor}" CornerRadius="4" Padding="6,2" HasShadow="False" BorderColor="Transparent" IsVisible="{Binding Category, Converter={StaticResource CategoryVisibleConverter}}">
+                                                <Label Text="{Binding Category}" FontSize="10" TextColor="White" />
+                                            </Frame>
+                                            <Label Grid.Column="1" Text="{Binding Quantity, StringFormat='Qty: {0}'}" FontSize="13" TextColor="{StaticResource TextSecondaryColor}" VerticalOptions="Center" />
+                                            <Label Grid.Column="2" Text="{Binding ExpiryDateDisplay}" FontSize="12" TextColor="{Binding ExpiryDate, Converter={StaticResource ExpiryDateColorConverter}}" VerticalOptions="Center" />
+                                        </Grid>
+                                        <Label Text="{Binding Remarks}" FontSize="12" TextColor="{StaticResource TextSecondaryColor}" FontAttributes="Italic" IsVisible="{Binding Remarks, Converter={StaticResource StringNotEmptyConverter}}" />
+                                    </VerticalStackLayout>
+                                </SwipeView>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+
+            <!-- FAB -->
+            <Button Text="+" Style="{StaticResource FAB}" HorizontalOptions="End" VerticalOptions="End" Margin="0,0,16,16" Command="{Binding AddItemCommand}" />
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:SmartListPro.Application.ViewModels;assembly=SmartListPro.Application"
+    x:Class="SmartListPro.Maui.Views.AddItemPage"
+    BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ContentPage.BindingContext>
+        <vm:AddItemViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Header -->
+            <Label Text="{Binding Title}" Style="{StaticResource TitleLabel}" />
+            <Label Text="Fill in the details below" Style="{StaticResource CaptionText}" />
+
+            <!-- Item Details Card -->
+            <Frame Style="{StaticResource ElevatedCardStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Item Details" Style="{StaticResource SectionHeader}" />
+
+                    <Label Text="Name *" Style="{StaticResource FormLabel}" />
+                    <Entry Placeholder="Enter item name" Text="{Binding ItemName}" Style="{StaticResource FormInput}" />
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Quantity" Style="{StaticResource FormLabel}" />
+                            <Entry Placeholder="1" Text="{Binding Quantity}" Keyboard="Numeric" Style="{StaticResource FormInput}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Price ($)" Style="{StaticResource FormLabel}" />
+                            <Entry Placeholder="0.00" Text="{Binding Amount}" Keyboard="Numeric" Style="{StaticResource FormInput}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Category" Style="{StaticResource FormLabel}" />
+                    <Picker ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" Style="{StaticResource FormInput}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Additional Info Card -->
+            <Frame Style="{StaticResource ElevatedCardStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Additional Info" Style="{StaticResource SectionHeader}" />
+
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="Expiry Date" Style="{StaticResource FormLabel}" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding HasExpiryDate}" OnColor="{StaticResource PrimaryColor}" />
+                    </Grid>
+                    <DatePicker Date="{Binding ExpiryDate}" IsEnabled="{Binding HasExpiryDate}" MinimumDate="{x:Static sys:DateTime.Today}" xmlns:sys="clr-namespace:System;assembly=netstandard" Style="{StaticResource FormInput}" />
+
+                    <Label Text="Remarks" Style="{StaticResource FormLabel}" />
+                    <Editor Placeholder="Add notes or special instructions" Text="{Binding Remarks}" Style="{StaticResource FormEditor}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12" Margin="0,8,0,0">
+                <Button Grid.Column="0" Text="Cancel" Style="{StaticResource OutlineButton}" Command="{Binding CancelCommand}" />
+                <Button Grid.Column="1" Text="Save Item" Style="{StaticResource PrimaryButton}" Command="{Binding SaveItemCommand}" IsEnabled="{Binding IsNotBusy}" />
+            </Grid>
+
+            <BoxView HeightRequest="40" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
